@@ -1,0 +1,44 @@
+.cursor {
+  cursor: pointer;
+}
+
+.list-group-item {
+  cursor: pointer;
+}
+
+.list-group-item a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Modern Sidebar */
+
+#sidebar {
+  background: #1e293b !important;
+  box-shadow: 4px 0 15px rgba(0,0,0,.15);
+}
+
+#sidebar .nav > li > a {
+  color: #e2e8f0 !important;
+  border-radius: 10px;
+  margin: 4px 10px;
+  transition: all .3s ease;
+}
+
+#sidebar .nav > li > a:hover {
+  background: #2563eb !important;
+  color: white !important;
+  transform: translateX(6px);
+}
+
+.nav-header {
+  color: #94a3b8 !important;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding-left: 15px;
+}
+
+.nav-profile {
+  background: #0f172a !important;
+}

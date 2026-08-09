@@ -1,0 +1,230 @@
+<div class="container-fluid mt-5">
+    <div class="row" *ngIf="userRole === 'admin'">
+        <div class="card-head ">
+            <h4 class=" fw-bold fs-3 mb-3 ">Add Schedule</h4>
+        </div>
+        <div class="col-xl-12">
+            <div class=" card p-2" data-sortable-id="form-stuff-1">
+                <div class=" card-body">
+                    <form [formGroup]="scheduleForm">
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3 fw-bold">Doctor's Name <span
+                                    class="text-danger fw-bold">*</span></label>
+                            <div class="col-md-9">
+                                <select class="form-control m-b-5" formControlName="doctorName" required>
+                                    <option value="">--Please choose an option--</option>
+                                    <option *ngFor="let doctor of doctorName" [value]="doctor.email">{{ doctor.firstName
+                                        }} {{ doctor.lastName }}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3 fw-bold">Available Days</label>
+                            <div class="col-md-9">
+                                <select class="form-control" formControlName="availableDays" required>
+                                    <option>Sunday</option>
+                                    <option>Monday</option>
+                                    <option>Tuesday</option>
+                                    <option>Wednesday</option>
+                                    <option>Thursday</option>
+                                    <option>Friday</option>
+                                    <option>Saturday</option>
+                                </select>
+                            </div>
+                        </div> -->
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3 fw-bold">Date <span class="text-danger fw-bold">*</span></label>
+                            <div class="col-md-9">
+                              <input type="date" class="form-control m-b-5" formControlName="date" required />
+                            </div>
+                          </div>
+                          
+                        <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3 fw-bold">Start and End Time <span
+                                    class="text-danger fw-bold">*</span></label>
+                            <div class="col d-flex justify-content-between">
+                                <input type="time" class="form-control m-b-5 col-lg-5" formControlName="startTime"
+                                    required />
+                                <input type="time" class="form-control m-b-5 col-lg-6" formControlName="endTime"
+                                    required />
+                            </div>
+                            <div *ngIf="scheduleForm.hasError('timeDifference')">
+                                <small class="text-danger">Start time and end time must have at least 2 hours and at
+                                    most 4 hours difference.</small>
+                            </div>
+                        </div>
+                        <!-- <div class="form-group row m-b-15">
+                            <label class="col-form-label col-md-3 fw-bold">Mobile No <span
+                                    class="text-danger fw-bold">*</span></label>
+                            <div class="col-md-9">
+                                <input type="text" class="form-control m-b-5" formControlName="mobileNumber" required />
+                            </div>
+                        </div>
+                        <div class="form-group row m-b-10 align-items-center">
+                            <label class="col-md-3 col-form-label fw-bold">Sex <span
+                                    class="text-danger fw-bold">*</span></label>
+                            <div class="col-md-9">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" id="male" formControlName="sex"
+                                        value="Male" required />
+                                    <label class="form-check-label" for="male">Male</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" id="female" formControlName="sex"
+                                        value="Female" required />
+                                    <label class="form-check-label" for="female">Female</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" id="other" formControlName="sex"
+                                        value="Other" required />
+                                    <label class="form-check-label" for="other">Other</label>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="form-group row m-b-15 justify-content-center">
+                            <button type="submit" class="btn btn-success mr-2 col-auto"
+                                (click)="submit()">{{editSchedule? 'Update Schedule':'Add'}}</button>
+                            <button type="reset" class="btn btn-primary col-auto">Reset</button>
+                        </div>
+                    </form>
+
+
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col">
+                    <h2>Doctors Schedule</h2>
+                    <div class="container-fulid">
+                        <div class="row">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="col-lg-12">
+                                        <div class="panel panel-inverse" data-sortable-id="table-basic-4">
+                                            <div class="panel-body">
+                                                <div class="table-responsive">
+                                                    <table class="table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Id</th>
+                                                                <th nowrap>Doctor Name</th>
+                                                                <th nowrap>Date</th>
+                                                                <th nowrap>Availabe Days</th>
+                                                                <th nowrap>Start Time</th>
+                                                                <th nowrap>End Time</th>
+                                                                <th nowrap>Action</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr *ngFor="let item of scheduleTable | paginate: { itemsPerPage: itemsPerPage, currentPage: p }; let i = index;">
+                                                                <td>{{ (p - 1) * itemsPerPage + i + 1 }}</td>
+                                                                <td>{{ item.doctorName }}</td>
+                                                                <td>{{ item.date }}</td>
+                                                                <!-- <td>{{ item.availableDays }}</td> -->
+                                                                <td>{{ item.startTime }}</td>
+                                                                <td>{{ item.endTime }}</td>
+                                                                <td>
+                                                                  <div class="btn-group" role="group">
+                                                                    <button class="btn btn-warning btn-sm" (click)="edit(item)">
+                                                                      <i class="fas fa-edit"></i>
+                                                                    </button>
+                                                                    <button class="btn btn-outline-danger btn-sm ml-2" (click)="delete(item._id)">
+                                                                      <i class="fas fa-trash-alt"></i>
+                                                                    </button>
+                                                                  </div>
+                                                                </td>
+                                                              </tr>
+                                                        </tbody>
+                                                    </table>
+                                                    <pagination-controls (pageChange)="p = $event"></pagination-controls>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div *ngIf="userRole === 'doctor'" class="col">
+
+            <div class="container-fluid ">
+                <div class="row justify-content-center">
+                    <div class="col-lg-12">
+                        <div class="card shadow-lg border-0">
+                            <div class="card-header bg-info text-dark">
+                                <h3 class="mb-0 text-center">Doctor's Schedule</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover table-striped">
+                                        <thead class="thead-dark text-center">
+                                            <tr>
+                                                <th>SN</th>
+                                                <th>Date</th>
+                                                <th>Start Time</th>
+                                                <th>End Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of scheduleDoctorTable; let i = index" class="text-center" 
+                                            [ngClass]="{'table-info text-white': i % 2 === 0, 'table-warning text-dark': i % 2 !== 0}">
+                                                <td>{{i+1}}</td>
+                                                <td>{{item.date | date: 'fullDate'}}</td>
+                                                <td>{{item.startTime}}</td>
+                                                <td>{{item.endTime}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="row mt-4 container">
+            <div *ngIf="userRole === 'patient'" class="col">
+                <div class="container my-4">
+                    <h2 class="text-center text-primary mb-4">Doctor's Schedule</h2>
+                    <div class="row justify-content-center">
+                        <div class="card shadow-lg border-0">
+                            <div class="card-body p-4">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-bordered">
+                                        <thead class="thead-dark text-white text-center">
+                                            <tr>
+                                                <th scope="col">SN</th>
+                                                <th scope="col">Doctor Name</th>
+                                                <th scope="col">Date</th>
+                                                <th scope="col">Start Time</th>
+                                                <th scope="col">End Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of schedulePatientTable | paginate: { itemsPerPage:itemsPerPage, currentPage : p}; let i = index">
+                                                <th scope="row">{{ (p-1) * itemsPerPage + i+1}}</th>
+                                                <td>{{item.doctorName}}</td>
+                                                <td>{{item.date | date: 'fullDate'}}</td>
+                                                <td>{{item.startTime}}</td>
+                                                <td>{{item.endTime}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <pagination-controls (pageChange)="p = $event"></pagination-controls>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>

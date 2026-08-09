@@ -1,0 +1,11 @@
+.cursor {
+  cursor: pointer;
+}
+/* app.component.css */
+.list-group-item {
+  cursor: pointer;
+}
+.list-group-item a {
+  text-decoration: none;
+  color: inherit;
+}

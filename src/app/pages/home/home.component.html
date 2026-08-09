@@ -1,0 +1,48 @@
+<app-navbar></app-navbar>
+<section class="hero-section text-center text-white">
+  <div class="container welcome">
+    <h1 class="display-3 font-weight-bold">Welcome to Our Hospital</h1>
+    <p class="lead mb-4">Providing quality healthcare services to you and your family.</p>
+    <a href="contact-us" class="btn btn-light btn-lg shadow">Learn More</a>
+  </div>
+</section>
+
+<section class="services-section text-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <h2 class="display-5 mb-4">About Aaspatal</h2>
+      <div class="col-lg-6 col-md-6 d-flex align-items-center">
+        <div>
+          <p class="lead mb-4 text-muted">
+            Aaspatal is a comprehensive web-based software designed to seamlessly integrate all hospital functions into
+            a unified platform. It excels in managing every aspect of hospital operations with precision and ease.
+            From overseeing patient records and tracking treatment histories to coordinating doctor schedules and
+            managing staff tasks, Aaspatal ensures that every component of hospital management is streamlined. The
+            software enhances the efficiency of hospital workflows by providing a centralized system for scheduling,
+            billing, patient care, and administrative tasks. </p>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6">
+        <img src="https://careermudhra.com/wp-content/uploads/manipal-college-of-medical-sciences-pokhara.png"
+          class="img-fluid rounded-lg shadow-lg" alt="Aaspatal Overview">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container feature py-5">
+  <h2 class="text-center display-4 mb-5">Our Features</h2>
+  <div class="row justify-content-center">
+    <div class="col-lg-4 col-md-6 mb-4" *ngFor="let feature of features">
+      <div class="card h-100 text-center p-4 feature-card" style="cursor: pointer;" (click)="goToFeature(feature.title)">
+        <div class="card-body">
+          <i [class]="feature.icon + ' fa-4x mb-3'"></i>
+          <h5 class="card-title mb-3">{{ feature.title }}</h5>
+          <p class="card-text">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

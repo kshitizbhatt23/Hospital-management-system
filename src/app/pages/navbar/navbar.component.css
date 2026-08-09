@@ -1,0 +1,64 @@
+/* General styles */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Navbar styles */
+.navbar {
+  background-color: #343a40; /* Dark background for navbar */
+  border-bottom: 2px solid #24f539; /* Green bottom border */
+}
+
+.navbar-brand {
+  color: #fff !important; /* White text for brand */
+  font-size: 2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%28255, 255, 255, 0.5%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.navbar-nav .nav-link {
+  color: #fff !important; /* White text */
+  margin-right: 15px;
+  padding: 0.5rem 1rem; /* Adjust padding for better spacing */
+  font-weight: bold;
+  font-size: 1rem;
+  transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease; /* Smooth transitions */
+  border-radius: 0.25rem; /* Rounded corners for links */
+}
+
+.navbar-nav .nav-link:hover {
+  color: #24f539 !important; /* Green text on hover */
+  background-color: rgba(255, 255, 255, 0.2); /* Slightly transparent background */
+  transform: translateY(-2px); /* Subtle lift effect */
+}
+
+.navbar-nav .nav-item.active .nav-link {
+  color: #343a40 !important; /* Dark text for active link */
+  background-color: #fff; /* White background for active link */
+  border-radius: 0.25rem; /* Rounded corners for active link */
+  border-bottom: 3px solid #24f539; /* Green bottom border to highlight active item */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for 3D effect */
+  font-weight: bold; /* Make text bold */
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+  .navbar-brand {
+    font-size: 1.5rem; /* Smaller font size on smaller screens */
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 0.875rem; /* Smaller font size on smaller screens */
+    padding: 0.5rem 0.75rem; /* Adjust padding on smaller screens */
+  }
+}

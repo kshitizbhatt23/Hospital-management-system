@@ -1,0 +1,24 @@
+
+  .circular-image {
+    width: 100px; /* Adjust size as needed */
+    height: 100px;
+    border-radius: 50%; /* Makes the image circular */
+    object-fit: cover; /* Ensures the image fits within the circle */
+}
+
+.d-flex {
+    display: flex;
+    align-items: center;
+}
+
+.justify-content-between {
+    justify-content: space-between; /* Distributes space between the two flex containers */
+}
+
+.me-2 {
+    margin-right: 0.5rem; /* Adjust spacing between the doctor's image and the name */
+}
+
+.mb-0 {
+    margin-bottom: 0; /* Removes bottom margin from the heading */
+}

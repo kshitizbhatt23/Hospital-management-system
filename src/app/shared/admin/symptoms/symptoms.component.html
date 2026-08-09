@@ -1,0 +1,122 @@
+<div class="container" *ngIf="userRole === 'patient'">
+  <h2 class="my-4 text-primary">Submit Symptoms</h2>
+  <form [formGroup]="symptomsForm" class="mb-4 p-4 border rounded shadow-sm bg-light">
+    <div class="form-group">
+      <label for="symptoms" class="font-weight-bold">Symptoms</label>
+      <textarea id="symptoms" class="form-control" formControlName="symptoms" rows="4"
+        placeholder="Describe your symptoms..."></textarea>
+      <div *ngIf="symptomsForm.get('symptoms')?.invalid && symptomsForm.get('symptoms')?.touched"
+        class="text-danger mt-2">
+        Symptoms are required with a minimum of 10 characters.
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary  mt-3" (click)="onSubmit()"
+      style="background-color: #007bff; border-color: #007bff; transition: background-color 0.3s ease, transform 0.3s ease;">
+      {{editSymptoms ? 'Update Symptom' : ' Add Symptom'}}
+    </button>
+
+  </form>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title text-secondary">Symptoms History</h5>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered">
+          <thead class="thead-dark">
+            <tr>
+              <th>SN</th>
+              <th>Symptoms</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of patientTable; let i = index" class="align-middle">
+              <td>{{ i + 1 }}</td>
+              <td>{{ item.symptoms }}</td>
+              <td>
+                <div class="btn-group">
+                  <button class="btn btn-outline-danger btn-sm" (click)="delete(item._id)">
+                    <i class="fas fa-trash-alt"></i> Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- *ngIf="userRole === 'doctor'" -->
+
+<div class="container-fluid" *ngIf="userRole === 'doctor'">
+  <div class="row">
+    <div class="card shadow-sm w-100">
+      <div class="card-body">
+        <h5 class="card-title mb-4">Patient Symptoms List</h5>
+        <div class="table-responsive">
+          <table class="table table-striped table-bordered table-hover">
+            <thead class="thead-dark">
+              <tr>
+                <th>SN</th>
+                <th>Patient</th>
+                <th>Symptoms</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of doctorTable; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ item.patient }}</td>
+                <td>{{ item.symptoms }}</td>
+                <td>
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-primary btn-sm" (click)="launchModal(item._id)" data-toggle="modal" data-target="#exampleModal">
+                      <i class="fas fa-prescription-bottle-alt"></i> Prescribe
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Prescribe Medication for {{ currentPatient.patient }}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="prescriptionForm" (ngSubmit)="submitPrescription()">
+          <div class="form-group">
+            <label for="medicine">Medicine:</label>
+            <input type="text" class="form-control" id="medicine" formControlName="medicine" required>
+          </div>
+          <div class="form-group">
+            <label for="suggestion">Suggestion:</label>
+            <textarea class="form-control" id="suggestion" formControlName="suggestion" rows="3" required></textarea>
+          </div>
+          <!-- Hidden input to store patient ID or relevant information -->
+          <input type="hidden" id="patientId" formControlName="patientId">
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,153 @@
+:host ::ng-deep .widget.widget-stats {
+    border-radius: 15px !important;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+:host ::ng-deep .widget.widget-stats:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.20);
+}
+:host ::ng-deep .col-xl-3,
+:host ::ng-deep .col-md-6 {
+    margin-bottom: 20px;
+}
+:host ::ng-deep .widget:not(.bg-primary):not(.bg-success):not(.bg-warning):not(.bg-danger):not(.bg-info) {
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+/* Modern Dashboard Card Colors */
+
+:host ::ng-deep .bg-primary{
+    background: linear-gradient(135deg, #4e73df, #224abe) !important;
+}
+
+:host ::ng-deep .bg-success{
+    background: linear-gradient(135deg, #1cc88a, #13855c) !important;
+}
+
+:host ::ng-deep .bg-warning{
+    background: linear-gradient(135deg, #f6c23e, #dda20a) !important;
+}
+
+:host ::ng-deep .bg-info{
+    background: linear-gradient(135deg, #36b9cc, #258391) !important;
+}
+
+:host ::ng-deep .bg-danger{
+    background: linear-gradient(135deg, #e74a3b, #be2617) !important;
+}
+/* Icon Animation */
+
+:host ::ng-deep .stats-icon {
+    transition: transform 0.3s ease;
+}
+
+:host ::ng-deep .widget.widget-stats:hover .stats-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+:host ::ng-deep .stats-info h4{
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+:host ::ng-deep .stats-info p{
+    font-size:28px;
+    font-weight:bold;
+}
+:host ::ng-deep .widget.widget-stats{
+    padding:20px;
+}
+/* Smooth animation */
+
+:host ::ng-deep .widget {
+    transition: all .35s ease;
+}
+
+:host ::ng-deep .widget:hover {
+    transform: translateY(-8px);
+}
+
+/* Arrow icon animation */
+
+:host ::ng-deep .stats-link i {
+    transition: all .3s ease;
+}
+
+:host ::ng-deep .widget:hover .stats-link i {
+    transform: translateX(8px);
+}
+:host {
+    display: block;
+    background: #f4f7fc;
+    min-height: 100vh;
+    padding: 20px;
+}
+:host ::ng-deep .widget.widget-stats {
+    border: none;
+}
+
+:host ::ng-deep .stats-info h4 {
+    color: #2c3e50;
+}
+/* Make all dashboard cards equal height */
+:host ::ng-deep .widget.widget-stats{
+    height: 100%;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+:host ::ng-deep .row > [class*="col-"]{
+    display: flex;
+}
+
+:host ::ng-deep .row > [class*="col-"] > .widget{
+    flex: 1;
+}
+/* All chart cards same size */
+:host ::ng-deep .widget.widget-stats .stats-info{
+    height: 100%;
+}
+
+:host ::ng-deep .widget.widget-stats .stats-info h4{
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Chart container */
+:host ::ng-deep .highcharts-container,
+:host ::ng-deep .highcharts-root{
+    width: 100% !important;
+}
+
+/* ---------- Chart Cards Only ---------- */
+
+:host ::ng-deep .chart-card{
+    min-height: 500px;
+    padding: 20px;
+    border-radius: 18px;
+}
+
+:host ::ng-deep .chart-card .stats-info{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+:host ::ng-deep .chart-card h4{
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+:host ::ng-deep .chart-card .highcharts-container,
+:host ::ng-deep .chart-card .highcharts-root{
+    width: 100% !important;
+}

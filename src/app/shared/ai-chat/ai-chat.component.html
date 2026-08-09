@@ -1,0 +1,41 @@
+<!-- Floating Button -->
+<button class="chat-button" (click)="toggleChat()">
+  💬
+</button>
+
+<!-- Chat Window -->
+<div class="chat-window" *ngIf="isOpen">
+
+  <div class="chat-header">
+    Hospital AI Assistant
+  </div>
+
+  <div class="chat-body">
+
+    <div
+      *ngFor="let msg of messages"
+      [class.user]="msg.sender==='You'"
+      [class.ai]="msg.sender==='AI'">
+
+      <strong>{{msg.sender}}:</strong><br>
+      {{msg.text}}
+
+    </div>
+
+  </div>
+
+  <div class="chat-footer">
+
+    <input
+      type="text"
+      [(ngModel)]="message"
+      (keyup.enter)="sendMessage()"
+      placeholder="Type your message...">
+
+    <button (click)="sendMessage()">
+      Send
+    </button>
+
+  </div>
+
+</div>

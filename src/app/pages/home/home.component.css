@@ -1,0 +1,127 @@
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.hero-section {
+  background: url('https://careermudhra.com/wp-content/uploads/manipal-college-of-medical-sciences-pokhara.png') no-repeat center center;
+  background-size: cover;
+  padding: 150px 0;
+  color: #ffffff; 
+}
+
+.welcome {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  opacity: 0.9; 
+  background-color: rgba(138, 141, 145, 0.6); 
+}
+
+.hero-section h1 {
+  font-size: 3.5rem; 
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4); 
+}
+
+.hero-section p {
+  font-size: 1.25rem; 
+  margin-bottom: 2rem;
+}
+
+.hero-section .btn {
+  background-color: #ffffff; 
+  color: #007bff; 
+  transition: background-color 0.3s, color 0.3s; 
+}
+
+.hero-section .btn:hover {
+  background-color: #007bff; 
+  color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.services-section {
+  background-color: #f8f9fa; 
+  border-radius: 10px; 
+  padding: 2rem;
+}
+
+.services-section h1 {
+  color: #007bff;
+  font-weight: 700;
+  font-size: 2.5rem; 
+}
+
+.services-section p {
+  font-size: 1.25rem; 
+  color: #6c757d; 
+  line-height: 1.6; 
+}
+
+.services-section img {
+  max-width: 100%; 
+  height: auto; 
+  border-radius: 15px;
+}
+
+.feature {
+  background-color: #f3f4f6; 
+}
+
+.feature-card {
+  background-color: #ffffff; 
+  border: 1px solid #e0e0e0;
+  transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s; 
+  border-radius: 12px; 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+}
+
+.feature-card:hover {
+  background-color: #e1f5fe;
+  transform: translateY(-10px); 
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); 
+}
+
+.feature-card i {
+  color: #00bcd4; 
+  transition: color 0.3s;
+}
+
+.feature-card:hover i {
+  color: #0097a7; 
+}
+
+.feature-card .card-title {
+  color: #333; 
+}
+
+.feature-card .card-text {
+  color: #555;
+}
+
+@media (max-width: 768px) {
+  .feature-card .card-title {
+    font-size: 1.25rem; 
+  }
+
+  .feature-card .card-text {
+    font-size: 1rem; 
+  }
+}
+
+@media (max-width: 576px) {
+  .feature-card {
+    padding: 2rem; 
+  }
+
+  .feature-card i {
+    font-size: 3rem; 
+  }
+
+  .feature-card .card-title {
+    font-size: 1.5rem; 
+  }
+
+  .feature-card .card-text {
+    font-size: 0.875rem; 
+  }
+}

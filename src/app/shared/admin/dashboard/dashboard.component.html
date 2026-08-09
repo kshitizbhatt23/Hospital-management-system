@@ -1,0 +1,206 @@
+<div class="container-fluid ">
+  <div class="row">
+    <!-- begin col-3 -->
+    <div class="col-xl-3 col-md-6">
+      <div class="widget widget-stats bg-dark shadow-lg rounded-4">
+        <div class="stats-icon"><i class="fas fa-building"></i></div>
+        <div class="stats-info">
+          <h4>Total Departments</h4>
+          <p>{{departmentCount}}</p>
+        </div>
+        <div class="stats-link">
+          <a href="javascript:;"><i class="fas fa-arrow-alt-circle-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- end col-3 -->
+    <!-- begin col-3 -->
+    <div class="col-xl-3 col-md-6" *ngIf="userRole === 'admin'">
+      <div class="widget widget-stats bg-success shadow-lg rounded-4">
+        <div class="stats-icon"><i class="fas fa-procedures"></i></div>
+        <div class="stats-info">
+          <div class="row">
+            <div class="col-md-6">
+              <h4>Daily Admissions</h4>
+              <p>{{dailyAdmittedPatients}}</p>
+            </div>
+            <div class="col-md-6">
+              <h4>Total Admissions</h4>
+              <p>{{patientCount}}</p>
+            </div>
+          </div>
+        </div>
+        <div class="stats-link">
+          <a href="javascript:;"><i class="fas fa-arrow-alt-circle-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <!-- end col-3 -->
+    <!-- begin col-3 -->
+    <div class="col-xl-3 col-md-6" *ngIf="userRole !== 'doctor'">
+      <div class="widget widget-stats bg-warning shadow-lg rounded-4">
+        <div class="stats-icon"><i class="fas fa-bed"></i></div>
+        <div class="stats-info">
+          <div class="row">
+            <div class="col-4 text-center" *ngIf="userRole !== 'patient'">
+              <h4>Total Beds</h4>
+              <p>{{bedCount}}</p>
+            </div>
+            <div class="col-4 text-center" *ngIf="userRole !== 'patient'">
+              <h4>Occupied Beds</h4>
+              <p>{{occupiedBeds}}</p>
+            </div>
+            <div class="col-4 text-center">
+              <h4>Unoccupied Beds</h4>
+              <p>{{unoccupiedBeds}}</p>
+            </div>
+          </div>
+        </div>
+        <div class="stats-link">
+          <a href="javascript:;"><i class="fas fa-arrow-alt-circle-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6" *ngIf="userRole === 'doctor'">
+      <div class="widget widget-stats bg-success shadow-lg rounded-4">
+        <div class="stats-icon"><i class="fas fa-users"></i></div>
+        <div class="stats-info">
+          <h4>Total Patients</h4>
+          <p>{{ doctorPatientCount }}</p>
+        </div>
+        <div class="stats-link">
+          <a href="javascript:;"><i class="fas fa-arrow-alt-circle-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <div class="widget widget-stats bg-primary">
+        <div class="stats-icon"><i class="fas fa-hospital"></i></div>
+        <div class="stats-info">
+          <h4>Total Wards</h4>
+          <p>{{ wardCount }}</p>
+        </div>
+        <div class="stats-link">
+          <a href="javascript:;"><i class="fas fa-arrow-alt-circle-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6" *ngIf="userRole === 'doctor'">
+      <div class="widget widget-stats bg-primary shadow-lg rounded-4">
+        <div class="stats-icon"><i class="fas fa-hospital"></i></div>
+        <div class="stats-info">
+          <h4>Total Symptoms Request</h4>
+          <p>{{ symptomsCount }}</p>
+        </div>
+        <div class="stats-link">
+          <a href="javascript:;"><i class="fas fa-arrow-alt-circle-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- end col-3 -->
+    <!-- begin col-3 -->
+    <!-- <div class="col-xl-3 col-md-6">
+      <div class="widget widget-stats bg-danger">
+        <div class="stats-icon"><i class="fas fa-bed"></i></div>
+        <div class="stats-info">
+          <h4>Available Beds</h4>
+          <p>1000</p>
+        </div>
+        <div class="stats-link">
+          <a href="javascript:;"><i class="fas fa-arrow-alt-circle-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <div class="widget widget-stats bg-danger shadow-lg rounded-4">
+        <div class="stats-icon"><i class="fas fa-bed"></i></div>
+        <div class="stats-info">
+          <h4>Available Beds</h4>
+          <p>1000</p>
+        </div>
+        <div class="stats-link">
+          <a href="javascript:;"><i class="fas fa-arrow-alt-circle-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <div class="widget widget-stats bg-danger shadow-lg rounded-4">
+        <div class="stats-icon"><i class="fas fa-bed"></i></div>
+        <div class="stats-info">
+          <h4>Available Beds</h4>
+          <p>1000</p>
+        </div>
+        <div class="stats-link">
+          <a href="javascript:;"><i class="fas fa-arrow-alt-circle-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+      <div class="widget widget-stats bg-danger shadow-lg rounded-4">
+        <div class="stats-icon"><i class="fas fa-bed"></i></div>
+        <div class="stats-info">
+          <h4>Available Beds</h4>
+          <p>1000</p>
+        </div>
+        <div class="stats-link">
+          <a href="javascript:;"><i class="fas fa-arrow-alt-circle-right"></i></a>
+        </div>
+      </div>
+    </div> -->
+    <!-- end col-3 -->
+  </div>
+  <div class="row"*ngIf="userRole === 'admin'">
+    <!-- Admissions Chart -->
+    <div class="col-xl-6 col-md-12">
+      <div class="widget widget-stats chart-card">
+        <div class="stats-info">
+          <h4>Admissions Chart</h4>
+          <div [chart]="admissionsChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Beds Chart -->
+    <div class="col-xl-6 col-md-12">
+      <div class="widget widget-stats chart-card">
+        <div class="stats-info">
+          <h4>Beds Chart</h4>
+          <div [chart]="bedsChart"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row for Wards and Departments Charts -->
+  <div class="row">
+    <!-- Wards Chart -->
+    <!-- <div class="col-xl-6 col-md-12">
+      <div class="widget widget-stats">
+        <div class="stats-info">
+          <h4>Wards Chart</h4>
+          <div [chart]="wardsChart"></div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Departments Chart -->
+    <div class="col-xl-12 col-md-12">
+      <div class="widget widget-stats chart-card">
+        <div class="stats-info">
+          <h4>Departments Chart</h4>
+          <div [chart]="departmentsChart"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" *ngIf="userRole === 'doctor'">
+  <div class="widget widget-stats">
+    <div class="stats-info">
+      <h4>Overall Statistics</h4>
+      <div [chart]="statsPieChart"></div>
+    </div>
+  </div>
+</div>

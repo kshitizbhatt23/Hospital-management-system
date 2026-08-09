@@ -1,0 +1,392 @@
+<div class="row" *ngIf="userRole === 'patient'">
+  <div class="col-xl-12">
+    <div class="panel panel-inverse card" data-sortable-id="form-stuff-1">
+      <div class="panel-heading bg-light">
+        <h4 class=" fw-bold fs-3 text-dark d-flex justify-content-center mx-auto">Add Appoinment</h4>
+        <div class="panel-heading-btn">
+        </div>
+      </div>
+      <div class="panel-body card-body">
+        <form [formGroup]="appointmentForm" (ngSubmit)="submit()">
+
+          <div class="form-group row m-b-15">
+            <label class="col-form-label col-md-3 fw-bold">Department Name<span class="text-danger fw-bold">*</span></label>
+            <div class="col-md-9">
+              <select id="departmentName" class="form-control" formControlName="departmentName" aria-label="Select Department">
+                <option value="">--Please choose an option--</option>
+                <option *ngFor="let department of departmentNameList" [value]="department.departmentName">
+                  {{ department.departmentName }}
+                </option>
+              </select>
+              <div *ngIf="appointmentForm.get('departmentName')?.invalid && appointmentForm.get('departmentName')?.touched" class="text-danger">
+                Selection of department is required.
+              </div>
+            </div>
+          </div>
+        
+          <div class="form-group row m-b-15">
+            <label class="col-form-label col-md-3 fw-bold">Doctor Name<span class="text-danger fw-bold">*</span></label>
+            <div class="col-md-9">
+              <select class="form-control m-b-5" formControlName="doctorname" aria-label="Select Doctor">
+                <option value="">--Please choose an option--</option>
+                <option *ngFor="let doctor of filteredDoctors" [value]="doctor.email">
+                  {{ doctor.firstName }} {{ doctor.lastName }}
+                </option>
+              </select>
+              <div *ngIf="appointmentForm.get('doctorname')?.invalid && appointmentForm.get('doctorname')?.touched" class="text-danger">
+                Valid doctor name is required.
+              </div>
+            </div>
+          </div>
+        
+          <div class="form-group row m-b-15">
+            <label class="col-form-label col-md-3 fw-bold">Date <span class="text-danger fw-bold">*</span></label>
+            <div class="col-md-9">
+              <input type="date" class="form-control m-b-5" placeholder="Appointment Date" formControlName="date" required min="{{ tomorrow | date: 'yyyy-MM-dd' }}" />
+              <div *ngIf="appointmentForm.get('date')?.invalid && appointmentForm.get('date')?.touched" class="text-danger">
+                Date is required.
+              </div>
+            </div>
+          </div>
+        
+          <div class="form-group row m-b-15">
+            <label class="col-form-label col-md-3 fw-bold">Mobile Number<span class="text-danger fw-bold">*</span></label>
+            <div class="col-md-9">
+              <input type="text" class="form-control m-b-5" placeholder="Mobile Number" formControlName="phone" required pattern="^[0-9]{10}$" aria-label="Enter Mobile Number">
+              <div *ngIf="appointmentForm.get('phone')?.invalid && appointmentForm.get('phone')?.touched" class="text-danger">
+                Valid mobile number is required (10 digits).
+              </div>
+            </div>
+          </div>
+        
+          <div class="form-group row m-b-15">
+            <label class="col-form-label col-md-3 fw-bold">Problem<span class="text-danger fw-bold">*</span></label>
+            <div class="col-md-9">
+              <textarea class="form-control m-b-5" placeholder="Problem" formControlName="problem" required aria-label="Describe your problem"></textarea>
+              <div *ngIf="appointmentForm.get('problem')?.invalid && appointmentForm.get('problem')?.touched" class="text-danger">
+                Problem is required.
+              </div>
+            </div>
+          </div>
+        
+          <div class="form-group row m-b-15 justify-content-center">
+            <button type="submit" class="btn btn-success mr-2 col-auto">Submit</button>
+            <button type="reset" class="btn btn-primary col-auto">Reset</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+    <div class="container-fulid">
+      <div class="row">
+        <div class="card">
+          <div class="card-body">
+            <div class="col-lg-12">
+              <div class="panel panel-inverse" data-sortable-id="table-basic-4">
+                <div class="panel-heading bg-dark text-white">
+                  <h4 class="panel-title">Appointment Table</h4>
+                </div>
+                <div class="panel-body p-0">
+                  <div class="table-responsive">
+                    <table class="table table-hover table-striped table-bordered">
+                      <thead class="thead-dark">
+                        <tr>
+                          <th>SN</th>
+                          <th>Department Name</th>
+                          <th>Doctor Name</th>
+                          <th>Date</th>
+                          <th>Paid</th>
+                          <th>Schedule</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let item of appointmentTable; let i = index">
+                          <td>{{ i + 1 }}</td>
+                          <td>{{ item.departmentName }}</td>
+                          <td>{{ item.doctorname }}</td>
+                          <td>{{ item.date | date: 'short' }}</td>
+                          <td>
+                            <span class="badge badge-pill" 
+                                  [ngClass]="item.isPaid ? 'badge-success' : 'badge-danger'">
+                              {{ item.isPaid ? 'Yes' : 'No' }}
+                            </span>
+                          </td>
+                          <td>
+                            <div *ngIf="item.doctorSchedule">
+                              <span class="badge badge-info">
+                                {{ item.doctorSchedule.startTime }} - {{ item.doctorSchedule.endTime }}
+                              </span>
+                            </div>
+                            <div *ngIf="!item.doctorSchedule">
+                              <span class="text-muted">No schedule available</span>
+                            </div>
+                          </td>
+                          <td>
+                            <div class="btn-group btn-group-sm">
+                              <button class="btn btn-success" *ngIf="!item.isPaid" (click)="makePayment(item,item.amount)">
+                                <i class="fas fa-dollar-sign"></i> Pay
+                              </button>
+                              <button class="btn btn-primary" *ngIf="!item.isPaid" (click)="editAppointment(item)">
+                                <i class="fas fa-edit"></i> Edit
+                              </button>
+                              <button class="btn btn-danger" (click)="deleteAppointment(item._id)" *ngIf="!item.isPaid">
+                                <i class="fas fa-trash-alt"></i> Delete
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN SECTION ============ -->
+<div class="row" *ngIf="userRole === 'admin'">
+  <div class="col-xl-12">
+    <div class="container">
+      <div class="row">
+        <h2 class="fw-bold">Appointment List</h2>
+        <div class="card">
+          <div class="card-body">
+            <div class="col-lg-12">
+              <div class="panel panel-inverse" data-sortable-id="table-basic-4">
+                <div class="panel-body">
+                  <div class="table-responsive">
+                    <table class="table">
+                      <thead class="bg-dark text-light fw-bold w-co">
+                        <tr class="bg-dark">
+                          <th class="fw-bold text-dark">SN</th>
+                          <th class="fw-bold text-dark">Patient Name</th>
+                          <th class="fw-bold text-dark">Department Name</th>
+                          <th class="fw-bold text-dark">Doctor Name</th>
+                          <th class="fw-bold text-dark">Date</th>
+                          <th class="fw-bold text-dark">Status</th> 
+                          <th class="fw-bold text-dark">Paid</th>
+                          <th class="fw-bold text-dark">Action</th> 
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let item of appointmentAdmin | paginate: { itemsPerPage: 20, currentPage: page }; let i = index">
+                          <td>{{ i + 1 }}</td>
+                          <td>{{ item?.email || 'N/A' }}</td>
+                          <td>{{ item.departmentName }}</td>
+                          <td>{{ item.doctorname }}</td>
+                          <td>{{ item.date | date: 'yyyy-MM-dd' }}</td>
+                          <td>
+  <span
+    [ngClass]="{
+      'text-warning': item.status === 'Pending',
+      'text-success': item.status === 'Approved',
+      'text-danger': item.status === 'Rejected'
+    }"
+    class="fw-bold"
+  >
+    {{ item.status || 'Pending' }}
+  </span>
+</td>
+
+<td
+  [ngClass]="item.isPaid ? 'text-success' : 'text-danger'"
+  class="fw-bold"
+>
+  {{ item.isPaid ? 'Yes' : 'No' }}
+</td>
+
+<td>
+  <button
+    class="btn btn-success btn-sm me-2"
+    (click)="approveAppointment(item._id)"
+    *ngIf="item.status !== 'Approved'"
+  >
+    Approve
+  </button>
+
+  <button
+    class="btn btn-danger btn-sm"
+    (click)="rejectAppointment(item._id)"
+    *ngIf="item.status !== 'Rejected'"
+  >
+    Reject
+  </button>
+</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <pagination-controls (pageChange)="page = $event"></pagination-controls>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LABTECH SECTION ============ -->
+<div class="row" *ngIf="userRole === 'labtech'">
+  <div class="col-xl-12">
+    <div class="container">
+      <div class="row">
+        <h2 class="fw-bold">Appointment List</h2>
+        <div class="card">
+          <div class="card-body">
+            <div class="col-lg-12">
+              <div class="panel panel-inverse" data-sortable-id="table-basic-4">
+                <div class="panel-body">
+                  <div class="table-responsive">
+                    <table class="table">
+                      <thead class="bg-dark text-light fw-bold w-co">
+                        <tr class="bg-dark">
+                          <th class="fw-bold text-dark">SN</th>
+                          <th class="fw-bold text-dark">Patient Name</th>
+                          <th class="fw-bold text-dark">Department Name</th>
+                          <th class="fw-bold text-dark">Doctor Name</th>
+                          <th class="fw-bold text-dark">Date</th>
+                          <th class="fw-bold text-dark">Checked</th> 
+                          <th class="fw-bold text-dark">Paid</th> 
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let item of appointmentAdmin; let i = index">
+                          <td>{{ i + 1 }}</td>
+                          <td>Patient Name</td>
+                          <td>{{ item.departmentName }}</td>
+                          <td>{{ item.doctorname }}</td>
+                          <td>{{ item.date | date: 'short'}}</td>
+                          <td>Yes</td>
+                          <td [ngClass]="item.isPaid ? 'text-success'  : 'text-danger'" class="fw-bold">{{ item.isPaid ? 'Yes' : 'No' }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DOCTOR SECTION ============ -->
+<div class="container" *ngIf="userRole === 'doctor'">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <h2>Appointments</h2>
+        <div class="table-responsive">
+          <table class="table table-striped table-bordered">
+              <thead class="thead-dark">
+                  <tr>
+                      <th>SN</th>
+                      <th>Username</th>
+                      <th>Email</th>
+                      <th>Age</th>
+                      <th>Phone</th>
+                      <th>Problem</th>
+                      <th>Action</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let appointment of getAppointmentByEmailList | paginate: { itemsPerPage: 10, currentPage: p }; let i = index"
+                      class="table-row">
+                      <td>{{ (p - 1) * 10 + i + 1 }}</td>
+                      <td>{{ appointment?.username || 'N/A' }}</td>
+                      <td>{{ appointment?.email || 'N/A' }}</td>
+                      <td>{{ appointment?.age || 'N/A' }}</td>
+                      <td>{{ appointment?.phone || 'N/A' }}</td>
+                      <td>{{ appointment?.problem || 'N/A' }}</td>
+                      <td>
+                          <div class="btn-group" role="group" aria-label="Actions">
+                              <button type="button" class="btn btn-primary" (click)="openModal(appointment, 'prescribe')" title="Prescribe">
+                                  <i class="fas fa-prescription-bottle-alt"></i>
+                                  <span class="d-none d-sm-inline">{{ appointment?.prescription ? 'View Prescription' : 'Prescribe' }}</span>
+                              </button>
+                              <button type="button" class="btn btn-secondary mx-2" (click)="openModal(appointment, 'view')" title="View Details">
+                                  <i class="fas fa-eye"></i>
+                                  <span class="d-none d-sm-inline">View</span>
+                              </button>
+                          </div>
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+          <pagination-controls (pageChange)="p = $event"></pagination-controls>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" tabindex="-1" role="dialog" [class.show]="isModalOpen"
+  [ngStyle]="{display: isModalOpen ? 'block' : 'none'}">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ modalTitle }}</h5>
+        <button type="button" class="close" aria-label="Close" (click)="closeModal()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="modalMode === 'view' || modalMode === 'prescribe'">
+          <form *ngIf="modalMode === 'prescribe'" [formGroup]="prescriptionForm" (ngSubmit)="submitPrescription()">
+            <div class="form-group">
+              <label for="prescription">Prescription:</label>
+              <textarea id="prescription" class="form-control" formControlName="prescription" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="dosage">Dosage:</label>
+              <input type="text" id="dosage" class="form-control" formControlName="dosage" required>
+            </div>
+            <div class="form-group">
+              <label for="instructions">Instructions:</label>
+              <textarea id="instructions" class="form-control" formControlName="instructions" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Prescription</button>
+          </form>
+          <div *ngIf="modalMode === 'view'">
+            <div class="form-group" *ngFor="let prescription of opdReports">
+              <label for="viewPrescription">Prescription:</label>
+              <p>{{ prescription.prescription }}</p>
+            </div>
+            <div class="form-group" *ngIf="selectedAppointment?.prescriptions">
+              <div *ngFor="let prescription of selectedAppointment.prescriptions">
+                <label for="viewDosage">Dosage:</label>
+                <p>{{ prescription.dosage }}</p>
+                <label for="viewInstructions">Instructions:</label>
+                <p>{{ prescription.instructions }}</p>
+              </div>
+            </div>
+            <div *ngIf="modalMode === 'view'">
+              <div class="form-group" *ngFor="let prescription of opdReports">
+                <label for="viewPrescription">Prescription:</label>
+                <p>{{ prescription.prescription }}</p>
+              </div>
+              <p>Email: {{ selectedAppointment?.email || 'N/A' }}</p>
+              <p>Phone: {{ selectedAppointment?.phone || 'N/A' }}</p>
+              <p>Problem: {{ selectedAppointment?.problem || 'N/A' }}</p>
+              <p>Department: {{ selectedAppointment?.departmentName || 'N/A' }}</p>
+              <p>Doctor: {{ selectedAppointment?.doctorname || 'N/A' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

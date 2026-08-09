@@ -1,0 +1,254 @@
+<div class="register-page">
+
+  <!-- Left Side -->
+  <div class="left-panel">
+    <div class="image-overlay"></div>
+
+    <img src="assets/hospitals.jpg" alt="Hospital" class="hospital-image">
+
+    <div class="left-content">
+      <h1>Hospital Management System</h1>
+      <p>
+        Smart. Secure. Modern Healthcare Management for Patients,
+        Doctors and Administrators.
+      </p>
+    </div>
+  </div>
+
+  <!-- Right Side -->
+  <div class="right-panel">
+
+    <div class="signup-card">
+
+      <div class="card-header">
+        <h2>Create Account</h2>
+        <p>Welcome! Create your HMS account.</p>
+      </div>
+
+      <form [formGroup]="signupForm" class="signup-form">
+
+        <!-- Name -->
+        <div class="row">
+          <div class="col-md-6">
+
+            <div class="input-group-custom">
+
+  <label>First Name</label>
+
+  <div class="input-icon">
+    <i class="bi bi-person"></i>
+
+    <input
+      type="text"
+      class="form-control"
+      formControlName="firstName"
+      placeholder="Enter First Name">
+  </div>
+
+</div>
+
+            <div
+              *ngIf="signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched"
+              class="text-danger">
+              Enter minimum 3 letter
+            </div>
+
+          </div>
+
+          <div class="col-md-6">
+
+            <div class="input-group-custom">
+
+    <label>Last Name</label>
+
+    <div class="input-icon">
+
+        <i class="bi bi-person"></i>
+
+        <input
+            type="text"
+            class="form-control"
+            formControlName="lastName"
+            placeholder="Enter Last Name">
+
+    </div>
+
+</div>
+
+            <div
+              *ngIf="signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched"
+              class="text-danger">
+              Enter minimum 3 letter
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Email -->
+
+        <div class="input-icon">
+
+    <i class="bi bi-envelope"></i>
+
+    <input
+        type="text"
+        class="form-control"
+        formControlName="email"
+        placeholder="Enter Email">
+
+</div>
+
+        <div
+          *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched"
+          class="text-danger">
+          Valid email is required.
+        </div>
+
+        <!-- DOB -->
+
+        <input
+    type="date"
+    class="form-control"
+    formControlName="dob">
+
+        <div
+          *ngIf="signupForm.get('dob')?.invalid && signupForm.get('dob')?.touched"
+          class="text-danger">
+          Valid dob is required.
+        </div>
+
+        <!-- Phone -->
+
+        <div class="input-icon">
+
+    <i class="bi bi-telephone"></i>
+
+    <input
+        type="text"
+        class="form-control"
+        formControlName="phone"
+        placeholder="Enter Phone Number">
+
+</div>
+
+        <div
+          *ngIf="signupForm.get('phone')?.invalid && signupForm.get('phone')?.touched"
+          class="text-danger">
+          Valid Phone Number is required.
+        </div>
+
+        <!-- Password -->
+
+<div class="input-group mb-3">
+
+  <span class="input-group-text">
+    <i class="bi bi-lock"></i>
+  </span>
+
+  <input
+    [type]="showPassword ? 'text' : 'password'"
+    class="form-control"
+    formControlName="password"
+    placeholder="Enter Password">
+
+  <span
+    class="input-group-text"
+    style="cursor: pointer;"
+    (click)="showPassword = !showPassword">
+
+    <i
+      class="bi"
+      [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'">
+    </i>
+
+  </span>
+
+</div>
+
+<div
+  *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched"
+  class="text-danger">
+  Required password
+</div>
+
+<!-- Confirm Password -->
+
+<div class="input-group mb-3">
+
+  <span class="input-group-text">
+    <i class="bi bi-shield-lock"></i>
+  </span>
+
+  <input
+    [type]="showConfirmPassword ? 'text' : 'password'"
+    class="form-control"
+    formControlName="confirmPassword"
+    placeholder="Confirm Password">
+
+  <span
+    class="input-group-text"
+    style="cursor: pointer;"
+    (click)="showConfirmPassword = !showConfirmPassword">
+
+    <i
+      class="bi"
+      [ngClass]="showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'">
+    </i>
+
+  </span>
+
+</div>
+
+<div
+  *ngIf="signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched"
+  class="text-danger">
+  Re-enter correct password
+</div>
+
+<!-- Checkbox -->
+
+<div class="terms">
+
+  <input
+    type="checkbox"
+    id="agreement_checkbox"
+    formControlName="termCondition">
+
+  <label for="agreement_checkbox">
+
+    By clicking Sign Up, you agree to our
+    <a href="javascript:;">Terms</a>,
+    <a href="javascript:;">Privacy Policy</a>
+    and
+    <a href="javascript:;">Cookie Policy</a>.
+
+  </label>
+
+</div>
+
+<!-- Button -->
+
+<button
+  type="submit"
+  class="signup-btn"
+  (click)="submit()">
+
+  Create Account
+
+</button>
+
+<div class="login-link">
+
+  Already have an account?
+
+  <a href="/login" style="color: #9097e5; cursor: pointer; text-decoration: underline;">Sign In</a> 
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>

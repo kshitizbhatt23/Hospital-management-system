@@ -1,0 +1,182 @@
+<div class="container mt-5" *ngIf="userRole !== 'reception'">
+  <h2 class="mb-4">Payments</h2>
+  <div class="table-responsive">
+    <div class="modal fade" tabindex="-1" role="dialog" [ngClass]="{'show': isModalVisible}"
+      [ngStyle]="{'display': isModalVisible ? 'block' : 'none'}">
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Appointment Details</h5>
+            <button type="button" class="close text-white" aria-label="Close" (click)="closeModal()">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="row mb-2">
+              <div class="col-sm-4 font-weight-bold">Appointment ID:</div>
+              <div class="col-sm-8">{{ selectedAppointment?._id }}</div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-sm-4 font-weight-bold">Email:</div>
+              <div class="col-sm-8">{{ selectedAppointment?.email }}</div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-sm-4 font-weight-bold">Department:</div>
+              <div class="col-sm-8">{{ selectedAppointment?.departmentName }}</div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-sm-4 font-weight-bold">Doctor Name:</div>
+              <div class="col-sm-8">{{ selectedAppointment?.doctorname }}</div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-sm-4 font-weight-bold">Date:</div>
+              <div class="col-sm-8">{{ selectedAppointment?.date | date: 'yyyy-MM-dd' }}</div>
+            </div>
+            <!-- <div class="row mb-2">
+              <div class="col-sm-4 font-weight-bold">Time:</div>
+              <div class="col-sm-8">{{ selectedAppointment?.time }}</div>
+            </div> -->
+            <div class="row mb-2">
+              <div class="col-sm-4 font-weight-bold">Phone:</div>
+              <div class="col-sm-8">{{ selectedAppointment?.phone }}</div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-sm-4 font-weight-bold">Problem:</div>
+              <div class="col-sm-8">{{ selectedAppointment?.problem }}</div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-sm-4 font-weight-bold">Status:</div>
+              <div class="col-sm-8">
+                <span
+                  [ngClass]="{'badge badge-success': selectedAppointment?.isPaid, 'badge badge-warning': !selectedAppointment?.isPaid}">
+                  {{ selectedAppointment?.isPaid ? 'Completed' : 'Pending' }}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table class="table table-bordered table-hover">
+      <thead class="thead-dark">
+        <tr>
+          <th scope="col">Payment ID</th>
+          <th scope="col">Date</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Status</th>
+          <th scope="col">Payment Method</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let payment of paidAppointments">
+          <td>{{ payment._id }}</td>
+          <td>{{ payment.date | date: 'yyyy-MM-dd' }}</td>
+          <td>{{ payment.amount || 10 | currency:'NPR':'symbol':'1.2-2' }}</td>
+          <td>{{ payment.isPaid ? 'Completed' : 'Pending' }}</td>
+          <td>{{ payment.paymentMethod }}Khalti</td>
+          <td>
+            <div class="btn-group" role="group">
+              <button class="btn btn-primary btn-sm" (click)="viewAppointment(payment)">
+                <i class="fas fa-eye"></i></button>
+              <button class="btn btn-danger btn-sm mx-2" (click)="deletePayment(payment._id)">
+                <i class="fas fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="row" *ngIf="userRole === 'reception'">
+  <div class="container mt-4">
+    <h2>Payment List</h2>
+    <table class="table table-responsive table-striped">
+      <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Admission Date</th>
+          <th>Discharge Date</th>
+          <th>Amount</th>
+          <th>Mobile</th>
+          <th>Product Identity</th>
+          <th>Product Name</th>
+          <th>Payment Token</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let payment of admitpayments">
+          <td>{{ payment.product_name.split(',')[0].replace('Payment for ', '') }}</td>
+          <td>{{ payment.admissionDate | date:'shortDate' }}</td>
+          <td>{{ payment.dischargeDate | date:'shortDate' }}</td>
+          <td>{{ payment.amount / 100 }}</td> <!-- Amount is in paisa, convert to currency -->
+          <td>{{ payment.mobile }}</td>
+          <td>{{ payment.product_identity }}</td>
+          <td>{{ payment.product_name }}</td>
+          <td>{{ payment.token }}</td>
+          <td>
+            <button class="btn btn-primary btn-sm" (click)="openModalD(payment)" data-bs-toggle="modal"
+            data-bs-target="#billModal"> View Details</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+  <div class="modal fade" id="billModal" tabindex="-1" aria-labelledby="billModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="billModalLabel">Payment Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="container">
+            <!-- Payment Info Section -->
+            <div class="row mb-4">
+              <div class="col-md-12 text-center mb-3">
+                <i class="fab fa-hospital fa-4x" style="color:#5d9fc5;"></i>
+                <p class="pt-2">Payment Details</p>
+              </div>
+              <div class="col-md-12">
+                <ul class="list-unstyled">
+                  <li class="text-muted">
+                    <i class="fas fa-user text-primary"></i> Patient Name: <span class="text-primary">{{ selectedPayment?.product_name.split(',')[0].replace('Payment for ', '') }}</span>
+                  </li>
+                  <li class="text-muted">
+                    <i class="fas fa-calendar"></i> Admission Date: {{ selectedPayment?.admissionDate | date:'shortDate' }}
+                  </li>
+                  <li class="text-muted">
+                    <i class="fas fa-calendar-day"></i> Discharge Date: {{ selectedPayment?.dischargeDate | date:'shortDate' }}
+                  </li>
+                  <li class="text-muted">
+                    <i class="fas fa-dollar-sign"></i> Amount: NPR {{ selectedPayment?.amount / 100 }}
+                  </li>
+                  <li class="text-muted">
+                    <i class="fas fa-mobile-alt"></i> Mobile: {{ selectedPayment?.mobile }}
+                  </li>
+                  <li class="text-muted">
+                    <i class="fas fa-id-badge"></i> Product Identity: {{ selectedPayment?.product_identity }}
+                  </li>
+                  <li class="text-muted">
+                    <i class="fas fa-tag"></i> Product Name: {{ selectedPayment?.product_name }}
+                  </li>
+                  <li class="text-muted">
+                    <i class="fas fa-key"></i> Payment Token: {{ selectedPayment?.token }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
