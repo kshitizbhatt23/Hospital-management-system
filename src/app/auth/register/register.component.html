@@ -1,0 +1,60 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4">Create Account</h3>
+                    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" formControlName="firstName" class="form-control" placeholder="First Name">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" formControlName="lastName" class="form-control" placeholder="Last Name">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" formControlName="email" class="form-control" placeholder="Email">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" formControlName="password" class="form-control" placeholder="Password">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" formControlName="confirmPassword" class="form-control" placeholder="Confirm Password">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" formControlName="phone" class="form-control" placeholder="Phone Number">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select formControlName="role" class="form-control">
+                                <option value="patient">Patient</option>
+                                <option value="doctor">Doctor</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Create Account</button>
+
+                        <p class="text-center mt-3">
+                            Already have an account? 
+                            <a href="/login" class="btn btn-link" style="color: blue; cursor: pointer; text-decoration: underline; padding: 0;">Sign In</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
